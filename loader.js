@@ -36,6 +36,12 @@
     if (saved) {
       try { return mount(await open(saved, box)); } catch { localStorage.removeItem(KEY); }
     }
+    $("#peek").addEventListener("click", () => {
+      const show = $("#code").type === "password";
+      $("#code").type = show ? "text" : "password";
+      $("#peek").textContent = show ? "Cacher" : "Voir";
+      $("#peek").setAttribute("aria-pressed", show);
+    });
     $("#code-form").addEventListener("submit", async e => {
       e.preventDefault();
       $("#code-error").textContent = "";

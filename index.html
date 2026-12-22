@@ -18,8 +18,10 @@ body{margin:0;background:#f7f2e9;color:#14324a;font:16px/1.5 system-ui,sans-seri
 .gate-card{background:#fffdf9;border-radius:28px;padding:28px 24px;width:100%;max-width:420px}
 .gate-card h1{font:500 46px/1.1 ui-serif,Georgia,serif;margin:8px 0 22px}
 .gate-card h1 em{color:#74acdf}
-#code{width:100%;background:#f7f2e9;border:1px solid rgba(20,50,74,.1);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:inherit}
-#code-form button{display:block;width:100%;margin-top:10px;background:#14324a;color:#fff;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:600}
+.field{position:relative}
+#code{width:100%;padding-right:84px!important;background:#f7f2e9;border:1px solid rgba(20,50,74,.1);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:inherit}
+#code-form button[type=submit]{display:block;width:100%;margin-top:10px;background:#14324a;color:#fff;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:600}
+#peek{position:absolute;right:4px;top:4px;bottom:4px;min-width:72px;background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:#14324a}
 #code-error{color:#a8321f;font-size:14px;margin:8px 0 0}
 </style>
 </head>
@@ -29,7 +31,10 @@ body{margin:0;background:#f7f2e9;color:#14324a;font:16px/1.5 system-ui,sans-seri
     <p class="kicker" id="gate-kicker"></p>
     <h1 id="gate-title">¡Vamos!</h1>
     <form id="code-form">
-      <input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Le code" aria-label="Le code">
+      <div class="field">
+        <input id="code" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Le code" aria-label="Le code">
+        <button type="button" id="peek" aria-pressed="false">Voir</button>
+      </div>
       <button type="submit">Entrer</button>
       <p id="code-error" role="alert"></p>
     </form>

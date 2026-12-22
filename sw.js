@@ -1,5 +1,5 @@
 // Hors connexion : tout est mis en cache à la première visite, et mis à jour en arrière-plan.
-const CACHE = "v-c25ab5ecdf";
+const CACHE = "v-a9d9744556";
 const FILES = ["./", "bundle.json", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "loader.js", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
