@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Vamos</title>
+<meta name="theme-color" content="#14324a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vamos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f7f2e9;color:#14324a;font:16px/1.5 system-ui,sans-serif}
+#gate{min-height:100dvh;display:flex;align-items:flex-end;justify-content:center;padding:20px 16px calc(24px + env(safe-area-inset-bottom));background:var(--cover,linear-gradient(160deg,#74acdf,#14324a)) center/cover}
+.gate-card{background:#fffdf9;border-radius:28px;padding:28px 24px;width:100%;max-width:420px}
+.gate-card h1{font:500 46px/1.1 ui-serif,Georgia,serif;margin:8px 0 22px}
+.gate-card h1 em{color:#74acdf}
+#code{width:100%;background:#f7f2e9;border:1px solid rgba(20,50,74,.1);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:inherit}
+#code-form button{display:block;width:100%;margin-top:10px;background:#14324a;color:#fff;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:600}
+#code-error{color:#a8321f;font-size:14px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<section id="gate">
+  <div class="gate-card">
+    <p class="kicker" id="gate-kicker"></p>
+    <h1 id="gate-title">¡Vamos!</h1>
+    <form id="code-form">
+      <input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Le code" aria-label="Le code">
+      <button type="submit">Entrer</button>
+      <p id="code-error" role="alert"></p>
+    </form>
+    <div id="who" hidden>
+      <p class="label">Qui es-tu ?</p>
+      <div id="who-list"></div>
+    </div>
+  </div>
+</section>
+<script src="loader.js"></script>
+</body>
+</html>
